@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Enlace no válido{% endblock %}
+{% block extra_head %}
+  <link href="{% static 'registration/css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="auth-wrapper">
+    <div class="auth-card text-center">
+      <h2>Enlace no válido</h2>
+      <p>El enlace de activación es incorrecto o ya caducó.</p>
+      <div class="auth-links"><a href="{% url 'resend_activation' %}">Solicitar un enlace nuevo</a></div>
+    </div>
+  </div>
+</main>
+{% endblock %}

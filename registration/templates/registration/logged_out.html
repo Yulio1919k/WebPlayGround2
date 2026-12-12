@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Sesión cerrada{% endblock %}
+{% block extra_head %}
+  <link href="{% static 'registration/css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="auth-wrapper">
+    <div class="auth-card text-center">
+    <h2>Hasta pronto</h2>
+      <p>Has cerrado sesión correctamente.</p>
+      <a href="{% url 'login' %}" class="auth-btn">Volver a acceder</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

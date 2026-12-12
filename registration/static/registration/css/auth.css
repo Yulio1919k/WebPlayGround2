@@ -1,0 +1,227 @@
+.auth-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 15px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.auth-wrapper::after {
+    content: "";
+    position: absolute;
+    bottom: -120px;
+    left: -80px;
+    width: 240px;
+    height: 240px;
+    background: rgba(62, 207, 142, .07);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 40px 40px 36px;
+    box-shadow: 0 1.5rem 3rem rgba(30, 40, 40, .08);
+}
+
+/* Avatar circular en la parte superior */
+.auth-avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.auth-avatar svg {
+    filter: drop-shadow(0 6px 14px rgba(62, 207, 142, .25));
+}
+
+.auth-card h2 {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: 1.6rem;
+    text-align: center;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.auth-card .auth-subtitle {
+    text-align: center;
+    color: #9aa5b1;
+    margin-bottom: 30px;
+    font-size: .9rem;
+}
+
+/* Django genera el formulario con {{ form.as_table }}; ocultamos las
+   etiquetas visualmente (siguen accesibles para lectores de pantalla)
+   porque el placeholder ya indica qué es cada campo. */
+.auth-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.auth-card table tr {
+    display: block;
+    margin-bottom: 22px;
+}
+
+.auth-card table th {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.auth-card table td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+}
+
+/* Inputs estilo "línea inferior" con icono */
+.auth-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #e3e7ea;
+    border-radius: 0;
+    background: transparent;
+    padding: 8px 6px 10px 30px;
+    font-size: .95rem;
+    color: #333;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 17px;
+    transition: border-color .15s ease;
+}
+
+.auth-input::placeholder {
+    color: #9aa5b1;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-bottom-color: #3ecf8e;
+}
+
+/* Iconos (SVG en línea, sin dependencias externas) */
+input.auth-input[name="username"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa5b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+
+input.auth-input[type="email"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa5b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpolyline points='2,7 12,14 22,7'/%3E%3C/svg%3E");
+}
+
+input.auth-input[type="password"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa5b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+}
+
+.auth-textarea {
+    resize: vertical;
+    min-height: 70px;
+    padding-left: 6px;
+    background-image: none !important;
+}
+
+.auth-file {
+    margin-top: 4px;
+    font-size: .85rem;
+}
+
+/* Ayuda y errores */
+.auth-card .helptext {
+    display: block;
+    font-size: .78rem;
+    color: #b5bec7;
+    margin-top: 4px;
+    padding-left: 6px;
+}
+
+.auth-card ul.errorlist {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0 0 0 6px;
+    color: #e0554f;
+    font-size: .8rem;
+}
+
+.auth-card .auth-forgot {
+    text-align: right;
+    margin: -8px 0 22px;
+}
+
+.auth-card .auth-forgot a,
+.auth-card .auth-links a {
+    color: #9aa5b1;
+    font-size: .82rem;
+    text-decoration: none;
+}
+
+.auth-card .auth-forgot a:hover,
+.auth-card .auth-links a:hover {
+    color: #3ecf8e;
+}
+
+/* Botón píldora con degradado, como el mockup */
+.auth-btn {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 13px 0;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: .9rem;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(90deg, #35c98f 0%, #2fb583 100%);
+    box-shadow: 0 10px 20px rgba(53, 201, 143, .3);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.auth-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(53, 201, 143, .38);
+    color: #fff;
+}
+
+.auth-card .auth-links {
+    margin-top: 24px;
+    text-align: center;
+    font-size: .88rem;
+    color: #9aa5b1;
+}
+
+.auth-card .auth-links a {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.auth-card p {
+    color: #6b7680;
+    font-size: .9rem;
+    text-align: center;
+}
+
+.auth-card .auth-avatar-photo {
+    display: block;
+    margin: 0 auto 20px;
+    border: 3px solid #eef2f1;
+    object-fit: cover;
+}

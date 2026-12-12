@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Crear cuenta{% endblock %}
+{% block extra_head %}
+  <link href="{% static 'registration/css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+          <h2>Crear cuenta</h2>
+        <form method="post">
+        {% csrf_token %}
+        <table>
+          {{ form.as_table }}
+        </table>
+        <button type="submit" class="auth-btn">Registrarme</button>
+      </form>
+      <div class="auth-links">
+        ¿Ya tienes una cuenta? <a href="{% url 'login' %}">Accede aquí</a>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

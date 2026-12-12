@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Reenviar activación{% endblock %}
+{% block extra_head %}
+  <link href="{% static 'registration/css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h2>Reenviar activación</h2>
+      <p class="auth-subtitle">Escribe el correo con el que te registraste</p>
+      <form method="post">
+        {% csrf_token %}
+        <table>{{ form.as_table }}</table>
+        <button type="submit" class="auth-btn">Enviar enlace</button>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

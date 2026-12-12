@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Acceder{% endblock %}
+{% block extra_head %}
+  <link href="{% static 'registration/css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+     <h2>Bienvenido</h2>
+      <p class="auth-subtitle">Ingresa a tu cuenta</p>
+      <form method="post">
+        {% csrf_token %}
+        <table>
+          {{ form.as_table }}
+        </table>
+        <input type="hidden" name="next" value="{{ next }}">
+        <p class="auth-forgot">
+          <a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a>
+        </p>
+        <button type="submit" class="auth-btn">Iniciar Sesion</button>
+      </form>
+      <div class="auth-links">
+        ¿No tienes una cuenta? <a href="{% url 'signup' %}">Regístrate</a>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
