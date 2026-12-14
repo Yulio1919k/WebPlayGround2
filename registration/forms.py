@@ -114,8 +114,7 @@ class ProfileUpdateForm(forms.ModelForm):
 
     class Meta:
         model = Profile
-        fields = ("avatar", "bio")
-        widgets = {"avatar": forms.FileInput}
+        fields = ("bio",)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -129,10 +128,6 @@ class ProfileUpdateForm(forms.ModelForm):
             "class": "auth-input auth-textarea",
             "placeholder": "Cuéntanos algo sobre ti",
             "rows": 3,
-        })
-        self.fields["avatar"].widget.attrs.update({
-            "class": "avatar-input",
-            "accept": "image/*",
         })
 
     def clean_email(self):
@@ -153,3 +148,10 @@ class ProfileUpdateForm(forms.ModelForm):
             profile.user.save(update_fields=["email"])
             profile.save()
         return profile
+
+
+class AvatarUpdateForm(forms.ModelForm):
+    """Solo la foto de perfil (se usa con el lápiz del perfil)."""
+    class Meta:
+        model = Profile
+        fields = ("avatar",)

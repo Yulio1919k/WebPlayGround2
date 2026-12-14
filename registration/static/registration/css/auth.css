@@ -1,11 +1,12 @@
 .auth-wrapper {
     position: relative;
+    min-height: calc(100vh - 56px);
     display: flex;
     justify-content: center;
     align-items: flex-start;
     padding: 60px 15px;
     overflow: hidden;
-    background: #ffffff;
+    background: #faf7f7;
 }
 
 .auth-wrapper::after {
@@ -15,7 +16,7 @@
     left: -80px;
     width: 240px;
     height: 240px;
-    background: rgba(62, 207, 142, .07);
+    background: rgba(198, 40, 40, .07);
     border-radius: 50%;
     z-index: 0;
 }
@@ -27,6 +28,7 @@
     max-width: 400px;
     background: #fff;
     border-radius: 18px;
+    border-top: 5px solid #c62828;
     padding: 40px 40px 36px;
     box-shadow: 0 1.5rem 3rem rgba(30, 40, 40, .08);
 }
@@ -39,7 +41,7 @@
 }
 
 .auth-avatar svg {
-    filter: drop-shadow(0 6px 14px rgba(62, 207, 142, .25));
+    filter: drop-shadow(0 6px 14px rgba(198, 40, 40, .25));
 }
 
 .auth-card h2 {
@@ -114,7 +116,7 @@
 
 .auth-input:focus {
     outline: none;
-    border-bottom-color: #3ecf8e;
+    border-bottom-color: #c62828;
 }
 
 /* Iconos (SVG en línea, sin dependencias externas) */
@@ -173,7 +175,7 @@ input.auth-input[type="password"] {
 
 .auth-card .auth-forgot a:hover,
 .auth-card .auth-links a:hover {
-    color: #3ecf8e;
+    color: #c62828;
 }
 
 /* Botón píldora con degradado, como el mockup */
@@ -189,15 +191,15 @@ input.auth-input[type="password"] {
     font-size: .9rem;
     color: #fff;
     text-align: center;
-    background: linear-gradient(90deg, #35c98f 0%, #2fb583 100%);
-    box-shadow: 0 10px 20px rgba(53, 201, 143, .3);
+    background: linear-gradient(90deg, #d32f2f 0%, #b71c1c 100%);
+    box-shadow: 0 10px 20px rgba(198, 40, 40, .3);
     cursor: pointer;
     transition: transform .12s ease, box-shadow .12s ease;
 }
 
 .auth-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 22px rgba(53, 201, 143, .38);
+    box-shadow: 0 12px 22px rgba(198, 40, 40, .38);
     color: #fff;
 }
 
@@ -224,4 +226,50 @@ input.auth-input[type="password"] {
     margin: 0 auto 20px;
     border: 3px solid #eef2f1;
     object-fit: cover;
+}
+
+/* ----- Foto de perfil con lápiz ----- */
+.avatar-edit {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 16px;
+}
+.avatar-edit .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #c62828;
+    background: #fff;
+}
+.avatar-edit .avatar-edit-btn {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #c62828;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 3px solid #fff;
+    margin: 0;
+    transition: background .15s ease;
+}
+.avatar-edit .avatar-edit-btn:hover { background: #8e1b1b; }
+
+.auth-card .profile-name {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+.auth-card .profile-username {
+    margin-bottom: 26px;
+    color: #c62828;
+    font-weight: 600;
 }

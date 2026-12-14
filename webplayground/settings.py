@@ -10,27 +10,22 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
-import os
 from pathlib import Path
 from django.contrib.messages import constants as messages_constants
-from dotenv import load_dotenv
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-# Lee las variables del archivo .env (en local y en PythonAnywhere)
-load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-solo-para-desarrollo-local')
+SECRET_KEY = 'django-insecure-)7lrzm1xd#esf00!-^3&^kkj)vw4xe+w6gjao67!i=+zr_&1@$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+DEBUG = True
 
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h.strip()]
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -105,41 +100,17 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-MEDIA_URL = '/media/'
+MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 
-# ---------------------------------------------------------------------------
-# Correo (recuperar contraseña, etc.)
-# - Sin EMAIL_HOST_USER en el .env: los correos se IMPRIMEN en la consola
-#   (ideal para probar en local).
-# - Con EMAIL_HOST_USER y EMAIL_HOST_PASSWORD: se envían de verdad por Gmail.
-# ---------------------------------------------------------------------------
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = "WebPlayground <noreply@webplayground.local>"
 
-if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD:
-    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-    EMAIL_HOST = 'smtp.gmail.com'
-    EMAIL_PORT = 587
-    EMAIL_USE_TLS = True
-    EMAIL_TIMEOUT = 20
-    # Gmail reescribe el remitente a tu cuenta, así que usamos la misma
-    DEFAULT_FROM_EMAIL = f"WebPlayground <{EMAIL_HOST_USER}>"
-else:
-    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-    DEFAULT_FROM_EMAIL = "WebPlayground <noreply@webplayground.local>"
-
-# El enlace del correo debe salir con https:// detrás del proxy de PythonAnywhere
-if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-    CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS]
-
-# Validez del enlace de recuperación (segundos). 3 horas.
-PASSWORD_RESET_TIMEOUT = 60 * 60 * 3
+ #  8313c6b1a8742f11b5c7b45d99095f2e
 
 MESSAGE_TAGS = {
     messages_constants.ERROR: 'danger',
@@ -161,4 +132,3 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'

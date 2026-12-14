@@ -6,21 +6,19 @@
     <title>{% block title %}{% endblock %}</title>
     {% load static %}
     <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Raleway:400,400i,700,700i" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i" rel="stylesheet">
     <!-- Estilos -->
     <link href="{% static 'core/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'core/vendor/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css">
     <link href="{% static 'core/css/main.css' %}" rel="stylesheet">
-    <link href="{% static 'core/css/elegant.css' %}" rel="stylesheet">
     {% block extra_head %}{% endblock %}
   </head>
   <body>
       <!-- Navegación -->
-      <nav class="site-nav navbar navbar-expand-lg navbar-dark">
+      <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
         <div class="container">
-          <a class="navbar-brand" href="{% url 'home' %}">WebPlayGround</a>
+          <a class="navbar-brand" href="{% url 'home' %}">WebPlayground</a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ned" aria-controls="ned" aria-expanded="false">
             <span class="navbar-toggler-icon"></span>
           </button>
@@ -33,7 +31,7 @@
                 <a class="nav-link" href="{% url 'pages:pages' %}">Páginas</a>
               </li>
             </ul>
-            <ul class="navbar-nav">
+            <ul class="navbar-nav align-items-lg-center">
               {% if request.user.is_authenticated %}
                 {% if request.user.is_staff %}
                   <li class="nav-item">
@@ -41,19 +39,19 @@
                   </li>
                 {% endif %}
                 <li class="nav-item">
-                  <a class="nav-link nav-user" href="{% url 'profile' %}">
+                  <a class="nav-link nav-user" href="{% url 'profile' %}" title="Mi perfil">
                     {% if request.user.profile.avatar %}
-                      <img src="{{ request.user.profile.avatar.url }}" alt="" class="nav-avatar">
+                      <img src="{{ request.user.profile.avatar.url }}" alt="Foto de {{ request.user.username }}" class="nav-user-photo">
                     {% else %}
-                      <span class="nav-avatar nav-avatar-initial" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+                      <img src="{% static 'core/img/default-avatar.svg' %}" alt="Foto de {{ request.user.username }}" class="nav-user-photo">
                     {% endif %}
-                    <span>{{ request.user.username }}</span>
+                    <span class="nav-user-name">{{ request.user.username }}</span>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <form action="{% url 'logout' %}" method="post" class="form-inline">
+                  <form action="{% url 'logout' %}" method="post" class="form-inline m-0">
                     {% csrf_token %}
-                    <button type="submit" class="nav-link btn btn-link">Salir</button>
+                    <button type="submit" class="btn btn-logout">Salir</button>
                   </form>
                 </li>
               {% else %}
@@ -78,12 +76,6 @@
       {% endif %}
       <!-- Contenido -->
       {% block content %}{% endblock %}
-      <footer class="site-footer">
-        <div class="container">
-          <span>Web Playground</span>
-          <span>&copy; {% now "Y" %}</span>
-        </div>
-      </footer>
       <!-- Javascript -->
       <script src="{% static 'core/vendor/jquery/jquery.min.js' %}"></script>
       <script src="{% static 'core/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>

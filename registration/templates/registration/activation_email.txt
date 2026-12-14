@@ -1,7 +1,0 @@
-{% autoescape off %}Hola {{ user.first_name|default:user.get_username }},
-
-Gracias por registrarte. Activa tu cuenta abriendo este enlace:
-{{ activation_url }}
-
-El enlace caduca en {{ hours }} horas. Si no creaste esta cuenta, ignora este correo.
-{% endautoescape %}

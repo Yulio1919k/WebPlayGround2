@@ -1,6 +1,6 @@
 from django.urls import path
 from django.contrib.auth import views as auth_views
-from .views import SignUpView, ProfileUpdateView
+from .views import SignUpView, ProfileUpdateView, AvatarUpdateView
 from .forms import (
     LoginForm,
     CustomPasswordResetForm,
@@ -11,6 +11,7 @@ urlpatterns = [
     # Rutas propias
     path('signup/', SignUpView.as_view(), name='signup'),
     path('profile/', ProfileUpdateView.as_view(), name='profile'),
+    path('profile/avatar/', AvatarUpdateView.as_view(), name='profile_avatar'),
 
       path('login/', auth_views.LoginView.as_view(form_class=LoginForm), name='login'),
     path(
